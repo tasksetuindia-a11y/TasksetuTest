@@ -1,0 +1,52 @@
+
+first view - approval mode(Any one, all must approve, sequential)
+second view- approvers(dropdown selection of approvers)
+
+case 1- if approval mode is any one then send all users of that specific organisation for approvals if any one approvals then approve
+
+case 2-if approval mode is all must approve then send all users of that specific organisation for approvals and each of them have to approve
+
+case 3 -if approval mode is sequential then they set the approvers list form the approvers section 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Command to update the frontend
+1. go to client folder locally on local system 
+2. run -- npm run build
+3. Then Upload to server by using -- scp -r dist root@168.144.65.155:/root/tasksetu/client/
+4. SSH into server -- ssh root@168.144.65.155
+5.enter password and enter --TaskSetu@13october 
+6. go to client folder on server by using -- cd /root/tasksetu/client
+7.Remove old build:-- rm -rf /var/www/tasksetu/*
+8.Copy new build:-- cp -r dist/* /var/www/tasksetu/
+9.Restart Nginx ---sudo systemctl restart nginx
+ 
+command to upload backend 
+1. get updated code -- git pull
+2. create build of server --- npm run build:server
+3. restart the server instance -- pm2 restart 2
